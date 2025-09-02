@@ -1,0 +1,15 @@
+  sync_worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ccc_sync_worker
+    command: python backend/sync_worker.py
+    volumes:
+      - ./backend:/app/backend
+    depends_on:
+      - postgres
+      - weaviate
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:password@postgres:5432/yourdb
+    networks:
+      - weaviate-net
